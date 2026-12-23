@@ -1,5 +1,5 @@
 // Згенеровано tools/build.mjs — не редагуйте sw.js вручну
-const V = '07bb95b8e4';
+const V = '7b56db5ac0';
 const CACHE = 'azulejo-' + V;
 const FILES = [
  "./",

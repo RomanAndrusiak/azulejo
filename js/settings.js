@@ -88,9 +88,10 @@ export function pageSettings(root) {
       const recs = [...S.recs.values()], old = a.id;
       const pane = h('div');
       const draw = (isNew) => clear(pane).append(h('div.seg', [['Створити акаунт', true], ['Уже маю', false]].map(([t, v]) => h('button', { 'aria-selected': String(v === isNew), onclick: () => draw(v) }, t))),
-        cloudFields(isNew, '', async (acc) => {
+        cloudFields(isNew, '', async (acc, fresh) => {
           await store.open(acc);
           await store.mergeIn(recs, true);
+          if (fresh) saveSet({ name: acc.name });
           await cloud.sync(); await cloud.sync(); // перша могла стартувати ще до перенесення слів
           const safe = cloud.state.s === 'ok' && ![...S.recs.values()].some((x) => x.x);
           close(); await enter(acc);
