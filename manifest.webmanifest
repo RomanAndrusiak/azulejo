@@ -20,5 +20,5 @@
     { "name": "Додати слово", "url": "./?do=add", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] },
     { "name": "Почати заняття", "url": "./?do=study", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] }
   ],
-  "share_target": { "action": "./", "method": "GET", "params": { "title": "title", "text": "text" } }
+  "share_target": { "action": "./", "method": "GET", "enctype": "application/x-www-form-urlencoded", "params": { "title": "title", "text": "text" } }
 }

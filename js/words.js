@@ -77,7 +77,7 @@ export function openAdd({ pt = '', uk = '', ex = '', exUk = '', bulk = false } =
             if (!touchedUk) fUk.value = t[0];
             if (t.length > 1) sug.append(...t.map((x) => h('button.chip', { type: 'button', onclick: () => { fUk.value = x; touchedUk = true; } }, x)));
           }
-        } catch { /* без інтернету просто впишуть самі */ }
+        } catch (e) { if (e.quota && id === req) info.textContent = e.message; /* без інтернету просто впишуть самі */ }
       }, 550);
     };
     const save = async () => {

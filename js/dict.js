@@ -95,6 +95,7 @@ export async function translate(text, from = 'pt') {
   const pt = st.region === 'br' ? 'pt-BR' : 'pt-PT';
   const pair = from === 'pt' ? `${pt}|uk` : `uk|${pt}`;
   const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(pair)}`);
+  if (r.status === 429) throw Object.assign(new Error('Денний ліміт безкоштовного перекладача вичерпано. Впишіть переклад самі або зачекайте до завтра'), { quota: 1 });
   if (!r.ok) return [];
   const j = await r.json();
   const okLang = (t) => (from === 'pt' ? isCyr(t) && !/[ыэёъ]/i.test(t) : !isCyr(t));

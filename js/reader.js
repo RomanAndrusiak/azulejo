@@ -52,7 +52,7 @@ function pageText(root, id) {
     const tr = async () => {
       if (!trBox.textContent) {
         trBox.textContent = '…'; trBox.hidden = false;
-        const r = await translate(pt).catch(() => []);
+        const r = await translate(pt).catch((e) => { if (e.quota) toast(e.message); return []; });
         trBox.textContent = r[0] || (navigator.onLine ? 'Не вдалося перекласти' : 'Переклад речень вашого тексту потребує інтернету');
         if (r[0] && own) { const c = get(own.id); put({ ...c, tr: { ...(c.tr || {}), [pt]: r[0] } }); } else if (!r[0]) setTimeout(() => { trBox.textContent = ''; trBox.hidden = true; }, 2500);
         return;
@@ -92,7 +92,7 @@ function pageText(root, id) {
     if (have) act.append(h('span.in', icon('check'), 'у словнику'));
     else if (!l?.small) act.append(bAdd, h('button.btn.ghost.sm', { onclick: () => { pop.remove(); openAdd({ pt, uk, ex: line.length < 160 ? line : '', exUk: lineUk }); } }, 'Змінити'));
     document.body.append(pop);
-    if (!have && !l) translate(raw.toLowerCase()).then((r) => { uk = r[0] || ''; tr.textContent = r.join(', ') || (navigator.onLine ? 'перекладу не знайшли' : 'без інтернету перекладу немає, але слово можна зберегти'); }).catch(() => { tr.textContent = 'перекладу не знайшли'; });
+    if (!have && !l) translate(raw.toLowerCase()).then((r) => { uk = r[0] || ''; tr.textContent = r.join(', ') || (navigator.onLine ? 'перекладу не знайшли' : 'без інтернету перекладу немає, але слово можна зберегти'); }).catch((e) => { tr.textContent = e.quota ? 'ліміт перекладача на сьогодні вичерпано, але слово можна зберегти' : 'перекладу не знайшли'; });
   }
   const play = async () => {
     const my = ++playing;
