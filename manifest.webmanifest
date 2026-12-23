@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "Azulejo — португальська",
+  "short_name": "Azulejo",
+  "description": "Свій словник з інтервальним повторенням, граматика й читання. Працює без інтернету.",
+  "lang": "uk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef3fa",
+  "theme_color": "#0f2f78",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icons/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Додати слово", "url": "./?do=add", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] },
+    { "name": "Почати заняття", "url": "./?do=study", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] }
+  ],
+  "share_target": { "action": "./", "method": "GET", "params": { "title": "title", "text": "text" } }
+}

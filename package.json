@@ -1,0 +1,1 @@
+{"name":"azulejo","private":true,"type":"module","scripts":{"test":"node tools/test.mjs","build":"node tools/build.mjs"}}
